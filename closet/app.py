@@ -3,7 +3,9 @@ import random
 import requests
 from urllib.parse import quote
 import streamlit as st
-
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+clothes = load_clothes(os.path.join(BASE_DIR, "clothes.txt"))
+image_path = os.path.join(BASE_DIR, "images", item["image"])
 
 # ============================================================
 #  함수
