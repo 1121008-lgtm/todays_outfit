@@ -3,7 +3,7 @@ import random
 import requests
 from urllib.parse import quote
 import streamlit as st
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 
 # ============================================================
 #  함수
@@ -127,7 +127,7 @@ def color_of(temp):
     elif temp >= 17:
         return "#a8edea", "#d4fc79", "#96e6a1"      # 따뜻할 때: 민트, 연두
     elif temp >= 9:
-        return "#a1c4fd", "#c2e9fb", "#cfd9df"      # 쌀쌀할 때: 하늘, 얼음색
+        return "#fddb92", "#f6d365", "#fda085"      # 쌀쌀할 때: 노랑, 주황
     else:
         return "#a1c4fd", "#c2e9fb", "#cfd9df"      # 추울 때: 하늘, 얼음색
 
@@ -243,7 +243,8 @@ def apply_style(bg1="#a1c4fd", bg2="#fbc2eb", bg3="#c2e9fb"):
             color: #1d1d1f !important;
             transition: all 0.2s ease;
         }}
-        .stButton > button[kind="primary"] {{
+        .stButton > button[kind="primary"],
+        [data-testid="stBaseButton-primary"] {{
             background: rgba(0, 113, 227, 0.85) !important;
             border: 1px solid rgba(255, 255, 255, 0.5) !important;
             color: white !important;
@@ -270,13 +271,42 @@ def apply_style(bg1="#a1c4fd", bg2="#fbc2eb", bg3="#c2e9fb"):
     )
 
 
+# 로고 (해 + 옷걸이 심볼을 유리 타일에 담고, 옆에 "오늘의 옷" 글자)
+#  big=True면 입력 화면용 큰 로고, False면 결과 화면 위 작은 로고
+def show_logo(big=True):
+    tile = 76 if big else 44                       # 유리 타일 크기(px)
+    icon = 56 if big else 32                       # 심볼 크기(px)
+    word = 44 if big else 24                       # 글자 크기(px)
+    st.markdown(
+        f"""
+        <div style="display:flex; align-items:center; gap:{14 if big else 10}px; margin:{'4px 0 18px' if big else '0 0 6px'};">
+            <div class="glass" style="width:{tile}px; height:{tile}px; border-radius:{tile * 0.27}px;
+                        display:flex; align-items:center; justify-content:center;">
+                <svg viewBox="0 0 120 120" width="{icon}" height="{icon}" role="img" aria-label="오늘의 옷 로고">
+                    <circle cx="88" cy="34" r="15" fill="#FFB547"></circle>
+                    <path d="M51 31 a9 9 0 1 1 9 9 v7" fill="none" stroke="#1d1d1f" stroke-width="7"
+                          stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M60 47 L18 81 a5 5 0 0 0 3 9 H99 a5 5 0 0 0 3 -9 Z" fill="none" stroke="#1d1d1f"
+                          stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </div>
+            <div>
+                <div style="font-size:{word}px; font-weight:800; letter-spacing:-0.04em; line-height:1.1; color:#1d1d1f;">오늘의 옷</div>
+                <div style="font-size:{12 if big else 10}px; letter-spacing:0.3em; color:#3a3a3c; margin-top:4px;">TODAY'S OUTFIT</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 # 옷 하나를 큰 카드로 보여주기 (왼쪽: 큰 사진 / 오른쪽: 종류, 이름, 버튼)
 # 카드 오른쪽 칸(info)을 돌려줘서, 거기에 "다른 옷" 버튼을 붙일 수 있게
 def show_card(kind, item):
     card = st.container(border=True, key="card_" + kind)   # 상자 하나 = 옷 하나 (key는 CSS로 꾸밀 때 이름표)
     pic, info = card.columns([3, 2])              # 사진 칸을 더 넓게 (3:2)
 
-    image_path = os.path.join(BASE_DIR, "images", item["image"])
+    image_path = "images/" + item["image"]
     if os.path.exists(image_path):                # 이미지 파일이 있으면 사진
         pic.image(image_path, use_container_width=True)
     else:                                         # 없으면 회색 상자
@@ -324,7 +354,7 @@ regions = {
     "제주도": ("제주", 33.50, 126.53),
 }
 
-clothes = load_clothes(os.path.join(BASE_DIR, "clothes.txt"))
+clothes = load_clothes("clothes.txt")
 
 
 # ============================================================
@@ -343,7 +373,7 @@ if "page" not in st.session_state:
 
 # ---------------- 입력 화면 ----------------
 if st.session_state.page == "input":
-    st.title("오늘의 옷")
+    show_logo(big=True)                           # 글자 제목 대신 로고
     st.write("날씨와 일정에 맞는 옷을 추천해드려요.")
 
     # 1. 지역을 고르면 그 지역의 현재 기온 가져오기
@@ -370,7 +400,7 @@ if st.session_state.page == "input":
         rain = 0
 
     # 발표 시연용: 맑은 날에도 비 오는 날 화면을 보여줄 수 있게
-    if st.checkbox("☔ 비 오는 날로 가정하기 (시연용)"):
+    if st.checkbox("☔ 비 오는 날로 가정하기"):
         rain = 100
 
 
@@ -418,6 +448,7 @@ else:
             st.balloons()
         st.session_state.effect_done = True
 
+    show_logo(big=False)                          # 위에 작은 로고
     st.title("오늘의 추천 코디")
     show_header(place, temp, situations, st.session_state.comment)
 
@@ -443,6 +474,11 @@ else:
                 st.rerun()
             else:
                 info.caption("바꿀 옷이 없어요 😅")
+
+    st.divider()
+    if st.button("다시 고르기", use_container_width=True):
+        st.session_state.page = "input"
+        st.rerun()
 
     st.divider()
     if st.button("다시 고르기", use_container_width=True):
