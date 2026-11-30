@@ -1,0 +1,38 @@
+이름,종류,최저기온,최고기온,태그,성별,이미지
+블랙 롱패딩,아우터,-20,4,일상/스포츠,공용,outer_long_padding.png
+차콜 울 롱코트,아우터,-20,8,오피스/데이트,공용,outer_wool_coat.png
+네이비 경량패딩,아우터,-20,10,일상/스포츠,공용,outer_light_padding.png
+베이지 트렌치코트,아우터,9,16,오피스/데이트,공용,outer_trench_coat.png
+데님 자켓,아우터,12,19,일상/데이트,공용,outer_denim_jacket.png
+블랙 바람막이,아우터,11,20,일상/스포츠,공용,outer_windbreaker.png
+그레이 가디건,아우터,17,22,데이트/오피스/일상,공용,outer_cardigan.png
+네이비 블레이저,아우터,12,22,오피스/데이트,공용,outer_blazer.png
+아이보리 터틀넥 니트,상의,-20,12,오피스/데이트,공용,top_turtleneck.png
+그레이 후드티,상의,-20,17,일상,공용,top_hoodie.png
+네이비 맨투맨,상의,5,19,일상,공용,top_sweatshirt.png
+화이트 셔츠,상의,12,26,오피스/데이트,공용,top_white_shirt.png
+블루 스트라이프 셔츠,상의,15,26,데이트/일상,공용,top_stripe_shirt.png
+블랙 기모 트레이닝 상의,상의,-20,12,스포츠,공용,top_training_fleece.png
+그레이 긴팔 기능성 티,상의,10,22,일상/스포츠,공용,top_longsleeve_sport.png
+화이트 반팔 티,상의,20,40,스포츠/일상,공용,top_white_tee.png
+블랙 반팔 기능성 티,상의,20,40,일상/스포츠,공용,top_sport_tee.png
+린넨 반팔 셔츠,상의,23,40,오피스/데이트/일상,공용,top_linen_shirt.png
+블랙 슬랙스,하의,-20,40,오피스/데이트,공용,bottom_slacks.png
+베이지 면바지,하의,5,26,데이트/일상,공용,bottom_chino.png
+연청 데님 팬츠,하의,0,25,일상/데이트,공용,bottom_denim.png
+코듀로이 팬츠,하의,-20,12,일상/데이트,공용,bottom_corduroy.png
+기모 조거팬츠,하의,-20,10,일상/스포츠,공용,bottom_fleece_jogger.png
+블랙 트레이닝 팬츠,하의,5,25,일상/스포츠,공용,bottom_training.png
+베이지 반바지,하의,24,40,스포츠/일상,공용,bottom_shorts.png
+러닝 쇼츠,하의,20,40,스포츠,공용,bottom_running_shorts.png
+블랙 더비 슈즈,신발,-20,40,오피스/데이트,공용,shoes_derby.png
+첼시 부츠,신발,-20,10,오피스/데이트/일상,공용,shoes_chelsea.png
+화이트 스니커즈,신발,-20,40,스포츠/데이트/일상,공용,shoes_white_sneakers.png
+샌들,신발,25,40,일상,공용,shoes_sandals.png
+러닝화,신발,-20,40,스포츠,공용,shoes_running.png
+블랙 서류가방,아이템,-20,40,오피스,공용,item_briefcase.png
+실버 손목시계,아이템,-20,40,오피스/데이트,공용,item_watch.png
+베이지 숄더백,아이템,-20,40,데이트,공용,item_shoulder_bag.png
+향수,아이템,-20,40,데이트,공용,item_perfume.png
+블랙 캡모자,아이템,-20,40,스포츠,공용,item_cap.png
+캔버스 에코백,아이템,-20,40,스포츠,공용,item_eco_bag.png
