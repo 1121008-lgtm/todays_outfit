@@ -4,6 +4,8 @@ import requests
 from urllib.parse import quote
 import streamlit as st
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))   # app.py가 있는 폴더 경로 (서버에서도 파일을 찾게)
+
 
 # ============================================================
 #  함수
@@ -306,7 +308,7 @@ def show_card(kind, item):
     card = st.container(border=True, key="card_" + kind)   # 상자 하나 = 옷 하나 (key는 CSS로 꾸밀 때 이름표)
     pic, info = card.columns([3, 2])              # 사진 칸을 더 넓게 (3:2)
 
-    image_path = "images/" + item["image"]
+    image_path = os.path.join(BASE_DIR, "images", item["image"])
     if os.path.exists(image_path):                # 이미지 파일이 있으면 사진
         pic.image(image_path, use_container_width=True)
     else:                                         # 없으면 회색 상자
@@ -354,7 +356,7 @@ regions = {
     "제주도": ("제주", 33.50, 126.53),
 }
 
-clothes = load_clothes("clothes.txt")
+clothes = load_clothes(os.path.join(BASE_DIR, "clothes.txt"))
 
 
 # ============================================================
@@ -400,7 +402,7 @@ if st.session_state.page == "input":
         rain = 0
 
     # 발표 시연용: 맑은 날에도 비 오는 날 화면을 보여줄 수 있게
-    if st.checkbox("☔ 비 오는 날로 가정하기"):
+    if st.checkbox("☔ 비 오는 날로 가정하기 (시연용)"):
         rain = 100
 
 
@@ -474,11 +476,6 @@ else:
                 st.rerun()
             else:
                 info.caption("바꿀 옷이 없어요 😅")
-
-    st.divider()
-    if st.button("다시 고르기", use_container_width=True):
-        st.session_state.page = "input"
-        st.rerun()
 
     st.divider()
     if st.button("다시 고르기", use_container_width=True):
