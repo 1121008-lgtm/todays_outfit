@@ -4,8 +4,6 @@ import requests
 from urllib.parse import quote
 import streamlit as st
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-clothes = load_clothes(os.path.join(BASE_DIR, "clothes.txt"))
-image_path = os.path.join(BASE_DIR, "images", item["image"])
 
 # ============================================================
 #  함수
@@ -278,7 +276,7 @@ def show_card(kind, item):
     card = st.container(border=True, key="card_" + kind)   # 상자 하나 = 옷 하나 (key는 CSS로 꾸밀 때 이름표)
     pic, info = card.columns([3, 2])              # 사진 칸을 더 넓게 (3:2)
 
-    image_path = "images/" + item["image"]
+    image_path = os.path.join(BASE_DIR, "images", item["image"])
     if os.path.exists(image_path):                # 이미지 파일이 있으면 사진
         pic.image(image_path, use_container_width=True)
     else:                                         # 없으면 회색 상자
@@ -326,7 +324,7 @@ regions = {
     "제주도": ("제주", 33.50, 126.53),
 }
 
-clothes = load_clothes("clothes.txt")
+clothes = load_clothes(os.path.join(BASE_DIR, "clothes.txt"))
 
 
 # ============================================================
